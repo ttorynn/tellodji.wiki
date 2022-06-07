@@ -14,7 +14,7 @@ pip install tellodji
 
 Or, if you have multiple versions of python installed:
 
-``
+```
 pip3 install tellodji
 ```
 

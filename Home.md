@@ -8,14 +8,14 @@ Welcome, this is the wiki for TelloPy!
 
 # 📔 Documentation
 
-## Tello class
+### Tello class
 - Constructor
 - Movement methods
 - Question methods
 - State methods
 - Overview (ALL)
 
-## TelloVideo class
+### TelloVideo class
 - Constructor
 - Photo methods
 - Video methods

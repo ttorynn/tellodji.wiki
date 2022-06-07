@@ -82,7 +82,7 @@ Here we see more of the basic commands that can be done. The drone:
 
 TelloDji does not stop when the drone lands though, since you could for some reason want to land and then takeoff after a while. For instance if you wanted to go somewhere up high, land, record a video, and then once that video has finished you want to takeoff and come back down again. To completely exit the program you must run the exit() method which will (if enabled) land the drone and delete the classes internal data.
 
-## More examples
+# More examples
 
 For more code examples on how to do certain actions. Here is a list below:
 

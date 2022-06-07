@@ -1,12 +1,12 @@
 Welcome, this is the wiki for TelloPy!
 
-# 🚀 Get started
+# Tutorial
 
 - Setup & basic commands
 - Using the video class
 - Examples
 
-# 📔 Documentation
+# Documentation
 
 ### Tello class
 - Constructor

@@ -2,9 +2,9 @@ Welcome, this is the wiki for TelloPy!
 
 # 🚀 Get started
 
-## Setup & basic commands
-## Using the video class
-## Examples
+- Setup & basic commands
+- Using the video class
+- Examples
 
 # 📔 Documentation
 

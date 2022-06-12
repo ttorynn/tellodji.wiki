@@ -6,6 +6,12 @@
 
 ## Usage
 
+# Setters
+
+## Context
+
+## Usage
+
 # Movement Methods
 
 ## Context

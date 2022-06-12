@@ -2,30 +2,30 @@
 
 # Constructor
 
-### Context
+## Context
 
-### Usage
+## Usage
 
 # Movement Methods
 
-### Context
+## Context
 
-### Methods
+## Methods
 
 # Question methods
 
-### Context
+## Context
 
-### Methods
+## Methods
 
 # State methods
 
-### Context
+## Context
 
-### Methods
+## Methods
 
 # Photo/Video methods
 
-### Context
+## Context
 
-### Methods
+## Methods

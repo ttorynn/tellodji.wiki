@@ -7,6 +7,7 @@ Welcome, this is thel wiki for TelloDji. Feel free to contribute if you feel vit
 
 # Documentation
 
+- [Overview (if you haven't used tellodji before, start here)](https://github.com/zahtec/tellodji/wiki/Documentation)
 - [Constructor](https://github.com/zahtec/tellodji/wiki/Documentation#constructor)
 - [Properties](https://github.com/zahtec/tellodji/wiki/Documentation#properties)
 - [Command methods](https://github.com/zahtec/tellodji/wiki/Documentation#command-methods)

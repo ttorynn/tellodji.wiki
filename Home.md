@@ -7,7 +7,6 @@ Welcome, this is small wiki for TelloDji. Feel free to contribute if you feel vi
 
 # Documentation
 
-### Tello class
 - Constructor
 - Movement methods
 - Question methods

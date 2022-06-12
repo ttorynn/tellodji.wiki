@@ -87,12 +87,12 @@ TelloDji does not stop when the drone lands though, since you could for some rea
 
 For more code examples on how to do certain actions. Here is a list below:
 
-- (A basic program doing a few things and demonstrating preferences)[https://github.com/zahtec/tellodji/blob/main/examples/basic.py]
-- (Flipping around)[https://github.com/zahtec/tellodji/blob/main/examples/flipper.py]
-- (Using Tello mission pads with your drone)[https://github.com/zahtec/tellodji/blob/main/examples/mission_pad.py]
-- (Taking a picture with the drone)[https://github.com/zahtec/tellodji/blob/main/examples/photo.py]
-- (Taking a picture and editing it with Pillow)[https://github.com/zahtec/tellodji/blob/main/examples/photo_edit.py]
-- (Capturing video with the drone)[https://github.com/zahtec/tellodji/blob/main/examples/video_capture.py]
-- (Live-streaming the drones video to a web browser)[https://github.com/zahtec/tellodji/blob/main/examples/live.py]
+- [A basic program doing a few things and demonstrating preferences](https://github.com/zahtec/tellodji/blob/main/examples/basic.py)
+- [Flipping around](https://github.com/zahtec/tellodji/blob/main/examples/flipper.py)
+- [Using Tello mission pads with your drone](https://github.com/zahtec/tellodji/blob/main/examples/mission_pad.py)
+- [Taking a picture with the drone](https://github.com/zahtec/tellodji/blob/main/examples/photo.py)
+- [Taking a picture and editing it with Pillow](https://github.com/zahtec/tellodji/blob/main/examples/photo_edit.py)
+- [Capturing video with the drone](https://github.com/zahtec/tellodji/blob/main/examples/video_capture.py)
+- [Live-streaming the drones video to a web browser](https://github.com/zahtec/tellodji/blob/main/examples/live.py)
 
 If you feel this tutorial should be extended or more examples should be provided. Feel free to submit an issue or pull request with your changes.

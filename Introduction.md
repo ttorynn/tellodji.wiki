@@ -47,6 +47,7 @@ Let's start by making our drone takeoff, since most methods require the drone to
 ```py
 drone.takeoff()
 ```
+*Note: You can run this command automatically during class construction by setting the takeoff preference (kwarg) to True*
 
 This automatically makes the drone go up ~80cm into the air, so lets make it go a bit higher by using the up() method!
 
@@ -59,7 +60,7 @@ This will make the drone go up 50cm, although you can do much more, we will keep
 ```py
 import tellodji
 
-drone = tellodji.Tello()
+drone = tellodji.Tello(debug = True)
 
 drone.takeoff()
 drone.up(50)
@@ -80,16 +81,18 @@ Here we see more of the basic commands that can be done. The drone:
 - Goes forward 200cm
 - Lands
 
-TelloDji does not stop when the drone lands though, since you could for some reason want to land and then takeoff after a while. For instance if you wanted to go somewhere up high, land, record a video, and then once that video has finished you want to takeoff and come back down again. To completely exit the program you must run the exit() method which will (if enabled) land the drone and delete the classes internal data.
+TelloDji does not stop when the drone lands though, since you could for some reason want to land and then takeoff after a while. For instance if you wanted to go somewhere up high, land, record a video, and then once that video has finished you want to takeoff and come back down again. To completely exit the program you must run the exit() method which will (if enabled) land the drone and stop all internal threads. After the exit() method is run, the class can no longer be used.
 
 # More examples
 
 For more code examples on how to do certain actions. Here is a list below:
 
-- A basic program doing a few things and demonstrating preferences
-- Flipping around
-- Using Tello mission pads with your drone
-- Taking a picture with the drone
-- Capturing video with the drone and watching it happen in a browser
+- (A basic program doing a few things and demonstrating preferences)[https://github.com/zahtec/tellodji/blob/main/examples/basic.py]
+- (Flipping around)[https://github.com/zahtec/tellodji/blob/main/examples/flipper.py]
+- (Using Tello mission pads with your drone)[https://github.com/zahtec/tellodji/blob/main/examples/mission_pad.py]
+- (Taking a picture with the drone)[https://github.com/zahtec/tellodji/blob/main/examples/photo.py]
+- (Taking a picture and editing it with Pillow)[https://github.com/zahtec/tellodji/blob/main/examples/photo_edit.py]
+- (Capturing video with the drone)[https://github.com/zahtec/tellodji/blob/main/examples/video_capture.py]
+- (Live-streaming the drones video to a web browser)[https://github.com/zahtec/tellodji/blob/main/examples/live.py]
 
 If you feel this tutorial should be extended or more examples should be provided. Feel free to submit an issue or pull request with your changes.

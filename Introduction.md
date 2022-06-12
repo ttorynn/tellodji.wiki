@@ -323,7 +323,7 @@ Parameters
 
 # Movement Methods
 
-These methods send movement commands to the drone. Some require mission pads to be enabled and most require the drone to be flying beforehand. You can either use the Tello.takeoff() method or set the takeoff preference in the constructor to True.
+These methods send movement commands to the drone. Some require mission pads to be enabled and most require the drone to be flying beforehand. You can either use the [Tello.takeoff()](#tellotakeoff) method or set the takeoff preference in the constructor to True.
  
 ## Context
 
@@ -344,9 +344,10 @@ Otherwise it will return the response from the drone as stated above (str)
 In the docstrings the callbacks are defined as so:
 
 ```
-A function to be called once a response from the drone is received with said response as the first argument in string form.
-If a none value is provided, this method will be non-blocking but will have no callback.
-If false is provided, this method will be blocking and return the response (Defaults to false/blocking)
+A function to be called once a response from the drone is received with said response as 
+the first argument in string form. If a none value is provided, this method will be 
+non-blocking but will have no callback. If false is provided, this method will be blocking
+and return the response (Defaults to false/blocking)
 ```
 
 ## Methods
@@ -361,7 +362,7 @@ Tello.takeoff(**preferences) -> Union['Tello', str]
 ```
 
 Preferences
-- callback?: Read the context for this section
+- callback?: [Read the context for this section](#context-1)
 
 ### Tello.land
 
@@ -372,7 +373,7 @@ Tello.land(**preferences) -> Union['Tello', str]
 ```
 
 Preferences
-- callback?: Read the context for this section
+- callback?: [Read the context for this section](#context-1)
 
 ### Tello.emergency
 
@@ -383,7 +384,7 @@ Tello.emergency(**preferences) -> Union['Tello', str]
 ```
 
 Preferences
-- callback?: Read the context for this section
+- callback?: [Read the context for this section](#context-1)
 
 # Question methods
 

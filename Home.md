@@ -7,9 +7,8 @@ Welcome, this is thel wiki for TelloDji. Feel free to contribute if you feel vit
 
 # Documentation
 
-- Constructor
-- Setters
-- Movement methods
-- Question methods
-- State methods
-- Photo/Video methods
+- [Constructor](https://github.com/zahtec/tellodji/wiki/Documentation#constructor)
+- [Properties](https://github.com/zahtec/tellodji/wiki/Documentation#properties)
+- [Command methods](https://github.com/zahtec/tellodji/wiki/Documentation#command-methods)
+- [State methods](https://github.com/zahtec/tellodji/wiki/Documentation#state-methods)
+- [Photo/Video methods](https://github.com/zahtec/tellodji/wiki/Documentation#photovideo-methods)

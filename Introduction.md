@@ -1007,14 +1007,19 @@ These methods are used for recording video with the drone, taking photos, and li
 All these methods have varying callback functionality generally following the same structure as explained in the [context section for command methods](#context-1). They will be listed for each method since there is only a few methods and some have very much different functionality.
 
 Methods that accept a resolution can be used with the class constants:
+
 - Tello.HD
 - Tello.SD
+
 for easy semantic access to qualities.
 
 All methods that accept a path can be used to define the file as well. But if you are just specifying a path with no specific filename, it must have a terminating slash:
+
 - /path/to/dir/ ✅
 - /path/to/dir ❌
+
 Otherwise, you can also specify a filename and format if you wish. These must be together otherwise it will assume you provided a directory without a terminating slash:
+
 - /path/to/dir/file.extension ✅
 - /path/to/dir/file ❌
 

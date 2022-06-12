@@ -8,10 +8,8 @@ Welcome, this is small wiki for TelloDji. Feel free to contribute if you feel vi
 # Documentation
 
 - Constructor
+- Setters
 - Movement methods
 - Question methods
 - State methods
-- Photo methods
-- Video methods
-- Live method
-- Overview (ALL)
+- Photo/Video methods

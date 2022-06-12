@@ -1053,7 +1053,7 @@ Preferences
 
 ### Tello.start_video
 
-Takes a video using the provided/default parameters. If no path is provided, it automatically creates a videos folder in the current directory with the video having the current timestamp as the name and in mp4 format @ 1280 x 720 (720p) resolution and in 60fps. Will not stop recording until the [Tello.stop_video()](#tellostopvideo) method is run
+Takes a video using the provided/default parameters. If no path is provided, it automatically creates a videos folder in the current directory with the video having the current timestamp as the name and in mp4 format @ 1280 x 720 (720p) resolution and in 60fps. Will not stop recording until the [Tello.stop_video()](#tellostop_video) method is run
 
 ```py
 Tello.start_video(**preferences) -> None
@@ -1064,11 +1064,11 @@ Preferences
 - resolution?: A tuple of the resolution you would like the video to be in. Goes up to 1280 x 720 (Defaults to HD/720p)
 - framerate?: An integer of the framerate you would like the video to be in. Goes up to 60fps (Defaults to 60fps)
 - window?: Enable/Disable a live preview window while the video is being taken. If enabled a web folder will be created for the livestream and will be deleted at the end (Defaults to false/disabled)
-- callback?: A function to be called once the [Tello.stop_video()](#tellostopvideo) method is called with the absolute path to said video as the first argument. Does not accept False since the video recorder always runs in a seperate thread (Defaults to None)
+- callback?: A function to be called once the [Tello.stop_video()](#tellostop_video) method is called with the absolute path to said video as the first argument. Does not accept False since the video recorder always runs in a seperate thread (Defaults to None)
 
 ### Tello.video_bytes
 
-Returns a list of each video frame with the bytes of said frame being taken in the provided/default resolution. Will not stop appending frames until the provided max frames is met or the [Tello.stop_frames()](#tellostopframes) method is run
+Returns a list of each video frame with the bytes of said frame being taken in the provided/default resolution. Will not stop appending frames until the provided max frames is met or the [Tello.stop_frames()](#tellostop_frames) method is run
 
 ```py
 Tello.video_bytes(**preferences) -> Union['Tello', list[bytes]]
@@ -1077,11 +1077,11 @@ Tello.video_bytes(**preferences) -> Union['Tello', list[bytes]]
 Preferences
 - resolution?: A tuple of the resolution you would like the video to be in. Goes up to 1280 x 720 (Defaults to HD/720p)
 - frames?: The max amount of frames you would like to be generated (Defaults to 0/unlimited)
-- callback?: A function to be called once the max amount of frames is reached or the [Tello.stop_frames()](#tellostopframes) method is run with the bytes of said video frames as the first argument. If False is provided, this method will be blocking and return the response. Does not accept None since the return value of this function is needed (Defaults to False/blocking)
+- callback?: A function to be called once the max amount of frames is reached or the [Tello.stop_frames()](#tellostop_frames) method is run with the bytes of said video frames as the first argument. If False is provided, this method will be blocking and return the response. Does not accept None since the return value of this function is needed (Defaults to False/blocking)
 
 ### Tello.live
 
-Displays a live feed of the drone video inside a browser window in the provided/default resolution and framerate. Will not shut down the webserver until the [Tello.stop_live()](#tellostoplive) method is run
+Displays a live feed of the drone video inside a browser window in the provided/default resolution and framerate. Will not shut down the webserver until the [Tello.stop_live()](#tellostop_live) method is run
 
 ```py
 Tello.live(**preferences) -> None
@@ -1093,7 +1093,7 @@ Preferences
 
 ### Tello.stop_video
 
-Ends the [Tello.start_video()](#tellostartvideo) method from recording data. The resulting video will be saved to disk and if the window preference was enabled the webserver will be shutdown
+Ends the [Tello.start_video()](#tellostart_video) method from recording data. The resulting video will be saved to disk and if the window preference was enabled the webserver will be shutdown
 
 ```py
 Tello.stop_video() -> None
@@ -1101,7 +1101,7 @@ Tello.stop_video() -> None
 
 ### Tello.stop_frames
 
-Stops the [Tello.video_bytes()](#tellovideobytes) method from collecting frames
+Stops the [Tello.video_bytes()](#tellovideo_bytes) method from collecting frames
 
 ```py
 Tello.stop_frames() -> None

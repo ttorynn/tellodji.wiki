@@ -18,7 +18,7 @@ Kwargs are nicknamed preferences for semantic reasons
 ## Usage
 
 ```py
-Tello(*args, **preferences)
+Tello(ips: tuple[int | None] = ('192.168.10.1', '0.0.0.0'), ports: tuple[int | None] = (8889, 8890, 11111), **preferences) -> None
 ```
 
 ### Parameters
@@ -71,7 +71,7 @@ Tello.ips() -> tuple[str]
 Changes the Tello socket's IP address to the one provided. Does not change the ip of any method ran beforehand
 
 ```py
-set_ips(ips: tuple[str]) -> None
+Tello.set_ips(ips: tuple[str]) -> None
 ```
 
 Parameters

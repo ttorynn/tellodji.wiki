@@ -1,4 +1,4 @@
-Welcome, this is the wiki for TelloPy!
+Welcome, this is small wiki for TelloDji. Feel free to contribute if you feel vital information is missing!
 
 # Tutorial
 

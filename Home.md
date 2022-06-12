@@ -2,9 +2,8 @@ Welcome, this is the wiki for TelloPy!
 
 # Tutorial
 
-- Setup & basic commands
-- Using the video class
-- Examples
+- [Setup & basic commands](https://github.com/zahtec/tellodji/wiki/Introduction#getting-started)
+- [Examples](https://github.com/zahtec/tellodji/wiki/Introduction#more-examples)
 
 # Documentation
 
@@ -13,10 +12,6 @@ Welcome, this is the wiki for TelloPy!
 - Movement methods
 - Question methods
 - State methods
-- Overview (ALL)
-
-### TelloVideo class
-- Constructor
 - Photo methods
 - Video methods
 - Live method

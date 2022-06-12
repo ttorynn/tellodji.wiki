@@ -85,7 +85,7 @@ Here we see more of the basic commands that can be done. The drone:
 
 TelloDji does not stop when the drone lands though, since you could for some reason want to land and then takeoff after a while. For instance if you wanted to go somewhere up high, land, record a video, and then once that video has finished you want to takeoff and come back down again. To completely exit the program you must run the [Tello.exit()](https://github.com/zahtec/tellodji/wiki/Documentation#exiting) method which will (if enabled) land the drone and stop all internal threads. After the [Tello.exit()](https://github.com/zahtec/tellodji/wiki/Documentation#exiting) method is run, the class can no longer be used.
 
-More examples
+## More examples
 
 For more code examples on how to do certain actions. Here is a list below:
 

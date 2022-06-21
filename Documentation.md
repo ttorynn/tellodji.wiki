@@ -1011,7 +1011,7 @@ Methods that accept a resolution can be used with the class constants:
 - Tello.HD
 - Tello.SD
 
-for easy semantic access to qualities.
+For easy semantic access to qualities. Tello drones record video in the 3:4 aspect ratio.
 
 All methods that accept a path can be used to define the file as well. But if you are just specifying a path with no specific filename, it must have a terminating slash:
 

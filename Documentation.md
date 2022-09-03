@@ -20,7 +20,7 @@ Kwargs are nicknamed preferences for semantic reasons
 ## Usage
 
 ```py
-Tello(ips: tuple[int | None] = ('192.168.10.1', '0.0.0.0'), ports: tuple[int | None] = (8889, 8890, 11111), **preferences) -> None
+Tello(ips: tuple[Union[str, None], Union[str, None]] = ('192.168.10.1', '0.0.0.0'), ports: tuple[Union[int, None], Union[int, None], Union[int, None]] = (8889, 8890, 11111), **preferences: Union[int, bool]) -> None
 ```
 
 ### Parameters
@@ -101,7 +101,7 @@ Tello.ports() -> tuple[int]
 Changes the Tello socket's ports to the ones provided. Does not change the ports of any method ran beforehand
 
 ```py
-Tello.set_ports(ports: tuple[int | None]) -> None
+Tello.set_ports(self, ports: tuple[Union[int, None], Union[int, None], Union[int, None]]) -> None
 ```
 
 Parameters

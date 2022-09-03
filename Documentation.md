@@ -1,8 +1,9 @@
 # Overview
 
 There is a few quirks with this library I would like to point out before the documentation begins:
-- Kwargs are nicknamed "preferences" everywhere for a more semantic meaning
-- This library is synchronous by default, but can be asynchronous with the use of threads and callbacks. It does not however implement Futures for asyncio. I may change this in the future
+
+-   Kwargs are nicknamed "preferences" everywhere for a more semantic meaning
+-   This library is synchronous by default, but can be asynchronous with the use of threads and callbacks. It does not however implement Futures for asyncio. I may change this in the future
 
 Each section contains context for how the methods within that section operate and common denominators across all of them. This allows for less repetition.
 
@@ -24,28 +25,31 @@ Tello(ips: tuple[Union[str, None], Union[str, None]] = ('192.168.10.1', '0.0.0.0
 ```
 
 ### Parameters
-- ips?: The IP addresses you would like the Tello sockets to bind & connect to. There must be at least 1 IP address with others inputted as None.
-First one is for the command and state servers, second one is for the video server (ipv4/ipv6, Defaults to 192.168.10.1, 0.0.0.0)
-- ports?: The ports you would like the Tello sockets to bind & connect to. There must be at least 2 ports with others inputted as None.
-First one is for the command server, second one is for the state server, third one is for the video server (Defaults to 8889, 8890, 11111)
+
+-   ips?: The IP addresses you would like the Tello sockets to bind & connect to. There must be at least 1 IP address with others inputted as None.
+    First one is for the command and state servers, second one is for the video server (ipv4/ipv6, Defaults to 192.168.10.1, 0.0.0.0)
+-   ports?: The ports you would like the Tello sockets to bind & connect to. There must be at least 2 ports with others inputted as None.
+    First one is for the command server, second one is for the state server, third one is for the video server (Defaults to 8889, 8890, 11111)
 
 ### Preferences
-- debug?: Enable/Disable the debug mode for verbose console logging (Defaults to False/Disabled)
-- default_distance?: The default distance you would like the drone to move if none is provided during a movement function (Defaults to 50cm)
-- default_rotation?: The default degrees you would like the drone to rotate if none is provided during a movement function (Defaults to 90deg, must be between 1 - 360deg)
-- default_speed?: The default speed you would like the drone to move at (Defaults to 30cm/s, must be between 10 - 60cm/s)
-- mission_pad?: Enable/Disable the detection of mission pads (Defaults to False/Disabled)
-- safety?: Enable/Disable automatically landing the drone if an error is raised within the class while it's flying (Defaults to True/Enabled)
-- sync?: Make library as synchronous by default. Meaning if no callback value is provided to certain methods, it will default to None instead of False. If a function is provided for this preference, it will be set to the default callback for every method. Does not include video methods (Defaults to True/Enabled)
-- syncfix?: Enable/Disable preventing commands going out of sync, if an asynchronous method hasn't completed when a synchronous method is called it will wait for the asynchronous task to complete (Defaults to True/Enabled)
-- timeout?: The amount of time you would like to wait for a response from a drone before a timeout error is raised. If 0 is provided it will have no timeout (Defaults to 7s)
-- takeoff?: Enable/Disable automatically making the drone takeoff on class construction. Unchangeable after construction (Defaults to False/Disabled)
-- video?: Enable/Disable video on by default. Will send the streamon command to the drone. Unchangeable after construction (Defaults to False/Disabled)
+
+-   debug?: Enable/Disable the debug mode for verbose console logging (Defaults to False/Disabled)
+-   default_distance?: The default distance you would like the drone to move if none is provided during a movement function (Defaults to 50cm)
+-   default_rotation?: The default degrees you would like the drone to rotate if none is provided during a movement function (Defaults to 90deg, must be between 1 - 360deg)
+-   default_speed?: The default speed you would like the drone to move at (Defaults to 30cm/s, must be between 10 - 60cm/s)
+-   mission_pad?: Enable/Disable the detection of mission pads (Defaults to False/Disabled)
+-   safety?: Enable/Disable automatically landing the drone if an error is raised within the class while it's flying (Defaults to True/Enabled)
+-   sync?: Make library as synchronous by default. Meaning if no callback value is provided to certain methods, it will default to None instead of False. If a function is provided for this preference, it will be set to the default callback for every method. Does not include video methods (Defaults to True/Enabled)
+-   syncfix?: Enable/Disable preventing commands going out of sync, if an asynchronous method hasn't completed when a synchronous method is called it will wait for the asynchronous task to complete (Defaults to True/Enabled)
+-   timeout?: The amount of time you would like to wait for a response from a drone before a timeout error is raised. If 0 is provided it will have no timeout (Defaults to 7s)
+-   takeoff?: Enable/Disable automatically making the drone takeoff on class construction. Unchangeable after construction (Defaults to False/Disabled)
+-   video?: Enable/Disable video on by default. Will send the streamon command to the drone. Unchangeable after construction (Defaults to False/Disabled)
 
 ### Constants
-- M1-8: Mission pad values used for methods that require a mission pad as a parameter
-- HD: Resolution value that represents the 1280 x 720 (720p) for methods that have a resolution parameter
-- SD: Resolution value that represents the 852 x 480 (480p) for methods that have a resolution parameter
+
+-   M1-8: Mission pad values used for methods that require a mission pad as a parameter
+-   HD: Resolution value that represents the 1280 x 720 (720p) for methods that have a resolution parameter
+-   SD: Resolution value that represents the 852 x 480 (480p) for methods that have a resolution parameter
 
 # Properties
 
@@ -69,7 +73,7 @@ First one is for the command and state servers, second one is for the video serv
 Returns the current IP addresses the Tello socket's are sending to/receiving from
 
 ```py
-Tello.ips() -> tuple[str]
+Tello.ips() -> tuple[str, str]
 ```
 
 **Setter**
@@ -81,7 +85,8 @@ Tello.set_ips(ips: tuple[str | None]) -> None
 ```
 
 Parameters
-- ip: The IP's that that you want the sockets to switch to (ipv4/ipv6)
+
+-   ip: The IP's that that you want the sockets to switch to (ipv4/ipv6)
 
 ### Tello.ports
 
@@ -93,7 +98,7 @@ First one is for the command server, second one is for the state server, third o
 Returns the current ports the Tello socket's are sending to/receiving from
 
 ```py
-Tello.ports() -> tuple[int]
+Tello.ports() -> tuple[int, int, int]
 ```
 
 **Setter**
@@ -105,7 +110,8 @@ Tello.set_ports(self, ports: tuple[Union[int, None], Union[int, None], Union[int
 ```
 
 Parameters
-- ports: The ports that that you want the sockets to switch to
+
+-   ports: The ports that that you want the sockets to switch to
 
 ### Tello.Debug
 
@@ -128,8 +134,8 @@ Tello.set_debug(preference: bool) -> None
 ```
 
 Parameters
-- preference: The state to set the debug preference to (True/False)
 
+-   preference: The state to set the debug preference to (True/False)
 
 ### Tello.default_distance
 
@@ -152,8 +158,8 @@ Tello.set_default_distance(distance: int) -> None
 ```
 
 Parameters
-- distance: The distance you want the drone to move (20+ cm)
 
+-   distance: The distance you want the drone to move (20+ cm)
 
 ### Tello.default_rotation
 
@@ -176,7 +182,8 @@ Tello.set_default_rotation(rotation: int) -> None
 ```
 
 Parameters
-- rotation: The distance you want the drone to turn (1 - 360deg)
+
+-   rotation: The distance you want the drone to turn (1 - 360deg)
 
 ### Tello.default_speed
 
@@ -198,10 +205,12 @@ when doing a movement function that doesn't have a speed input. This setter is b
 ```py
 Tello.set_default_distance(distance: int) -> None
 ```
-*Note: The reason this setter is blocking is because it synchronously sends the 'speed' command to the drone which sets the default speed on the drone itself for commands that dont have a speed input*
+
+_Note: The reason this setter is blocking is because it synchronously sends the 'speed' command to the drone which sets the default speed on the drone itself for commands that dont have a speed input_
 
 Parameters
-- speed: The speed you want the drone to move at (10 - 60cm/s)
+
+-   speed: The speed you want the drone to move at (10 - 60cm/s)
 
 ### Tello.mission_pad
 
@@ -222,10 +231,12 @@ Enables/Disables the use of the drones mission pad detection. When enabled forwa
 ```py
 Tello.set_mission_pad(preference: bool) -> None
 ```
-*Note: The reason this setter is blocking is because it synchronously sends the 'mon' or 'moff' commands to the drone which sets the detection on the drone itself*
+
+_Note: The reason this setter is blocking is because it synchronously sends the 'mon' or 'moff' commands to the drone which sets the detection on the drone itself_
 
 Parameters
-- preference: The state to set the mission pad preference to (True/False)
+
+-   preference: The state to set the mission pad preference to (True/False)
 
 ### Tello.safety
 
@@ -248,7 +259,8 @@ Tello.set_safety(preference: bool) -> None
 ```
 
 Parameters
-- preference: The state to set the safety preference to (True/False)
+
+-   preference: The state to set the safety preference to (True/False)
 
 ### Tello.sync
 
@@ -272,7 +284,8 @@ Tello.set_sync(preference: bool | Callable) -> None
 ```
 
 Parameters
-- preference: The state to set the sync preference to (True/False)
+
+-   preference: The state to set the sync preference to (True/False)
 
 ### Tello.syncfix
 
@@ -295,8 +308,8 @@ Tello.set_syncfix(preference: bool) -> None
 ```
 
 Parameters
-- preference: The state to set the syncfix preference to (True/False)
 
+-   preference: The state to set the syncfix preference to (True/False)
 
 ### Tello.timeout
 
@@ -307,7 +320,7 @@ The current amount of time the Tello socket's wait before raising an error
 Returns the current amount of time the Tello socket's wait before raising an error
 
 ```py
-Tello.timeout() -> int
+Tello.timeout() -> Union[int, None]
 ```
 
 **Setter**
@@ -319,20 +332,22 @@ Tello.set_timeout(timeout: int) -> None
 ```
 
 Parameters
-- timeout: The amount of time you would like the socket's to wait for a response from a drone before a timeout error is raised (Must be at least 1 second)
+
+-   timeout: The amount of time you would like the socket's to wait for a response from a drone before a timeout error is raised (Must be at least 1 second)
 
 # Command Methods
 
 These methods send commands to the drone. Some require mission pads to be enabled and most require the drone to be flying beforehand. You can either use the [Tello.takeoff()](#tellotakeoff) method or set the takeoff preference in the constructor to True.
- 
+
 ## Context
 
 All these methods accept a 'callback' preference. If set to...
-- False: The method is synchronous/blocking. Returns the response from the drone (str)
-- None: The method is asynchronous but does not have a callback. Although if syncfix is enabled then it will wait for the asynchronous queue to finish before running any synchronous Tello method called afterwards
-- Callable: Aka a function, this serves as a callback function which will be called after a response is received from the drone with said response as the first argument provided (str)
 
-For some methods prefixed with 'get_' that are in this section, they only accept False or a Callable since their return value is needed for them to provide any use.
+-   False: The method is synchronous/blocking. Returns the response from the drone (str)
+-   None: The method is asynchronous but does not have a callback. Although if syncfix is enabled then it will wait for the asynchronous queue to finish before running any synchronous Tello method called afterwards
+-   Callable: Aka a function, this serves as a callback function which will be called after a response is received from the drone with said response as the first argument provided (str)
+
+For some methods prefixed with 'get\_' that are in this section, they only accept False or a Callable since their return value is needed for them to provide any use.
 
 If a method is run as asynchronous it will return the class for method chaining:
 
@@ -346,10 +361,10 @@ Otherwise it will return the response from the drone as stated above (str)
 In the docstrings the callbacks are defined as so:
 
 ```
-A function to be called once a response from the drone is received with said response as 
-the first argument in string form. If a None Value is provided, this method will be 
-non-blocking but will have no callback. If false is provided, this method will be blocking
-and return the response (Defaults to False/blocking)
+A function to be called once a response from the drone is received with said response as
+the first argument in string form. If a None Value is provided, this method will be
+non-blocking but will have no callback. If false is provided, this method will be blocking and
+will return None (Defaults to False/blocking)
 ```
 
 Remember it only defaults to False when not previously set by [Tello.set_sync()](#tellosync)
@@ -359,440 +374,490 @@ Remember it only defaults to False when not previously set by [Tello.set_sync()]
 ### Tello.takeoff
 
 Makes the drone automatically takeoff to a height of 80cm
-*Note: The 80cm height is defined by the SDK and is unchangeable to my knowledge*
+_Note: The 80cm height is defined by the SDK and is unchangeable to my knowledge_
 
 ```py
-Tello.takeoff(**preferences) -> Union['Tello', str]
+Tello.takeoff(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.land
 
 Makes the drone automatically land at it's current position
 
 ```py
-Tello.land(**preferences) -> Union['Tello', str]
+Tello.land(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.emergency
 
 Stops all drone motors immediately in case of emergency
 
 ```py
-Tello.emergency(**preferences) -> Union['Tello', str]
+Tello.emergency(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.stop
 
 Makes the drone hover in the air at it's current position
 
 ```py
-Tello.stop(**preferences) -> Union['Tello', str]
+Tello.stop(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.up
 
 Makes the drone move up the provided amount of centimeters. If distance isn't provided, the default amount of distance set will be used
 
 ```py
-Tello.up(distance: int = None, **preferences) -> Union['Tello', str]:
+Tello.up(distance: int = None, **preferences) -> Union[None, 'Tello']:
 ```
 
 Parameters
-- distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
+
+-   distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.down
 
 Makes the drone move down the provided amount of centimeters. If distance isn't provided, the default amount of distance set will be used
 
 ```py
-Tello.down(distance: int = None, **preferences) -> Union['Tello', str]:
+Tello.down(distance: int = None, **preferences) -> Union[None, 'Tello']:
 ```
 
 Parameters
-- distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
+
+-   distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.left
 
 Makes the drone move left the provided amount of centimeters. If distance isn't provided, the default amount of distance set will be used
 
 ```py
-Tello.left(distance: int = None, **preferences) -> Union['Tello', str]:
+Tello.left(distance: int = None, **preferences) -> Union[None, 'Tello']:
 ```
 
 Parameters
-- distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
+
+-   distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.right
 
 Makes the drone move right the provided amount of centimeters. If distance isn't provided, the default amount of distance set will be used
 
 ```py
-Tello.right(distance: int = None, **preferences) -> Union['Tello', str]:
+Tello.right(distance: int = None, **preferences) -> Union[None, 'Tello']:
 ```
 
 Parameters
-- distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
+
+-   distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.forward
 
 Makes the drone move forward the provided amount of centimeters. If distance isn't provided, the default amount of distance set will be used
 
 ```py
-Tello.forward(distance: int = None, **preferences) -> Union['Tello', str]:
+Tello.forward(distance: int = None, **preferences) -> Union[None, 'Tello']:
 ```
 
 Parameters
-- distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
+
+-   distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.backward
 
 Makes the drone move backward the provided amount of centimeters. If distance isn't provided, the default amount of distance set will be used
 
 ```py
-Tello.backward(distance: int = None, **preferences) -> Union['Tello', str]:
+Tello.backward(distance: int = None, **preferences) -> Union[None, 'Tello']:
 ```
 
 Parameters
-- distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
+
+-   distance?: Distance in centimeters you would like the drone to move (Defaults to None/default distance)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.clockwise
 
 Makes the drone rotate clockwise the provided amount of degrees. If degrees isn't provided, the default amount of rotation set will be used
 
 ```py
-Tello.clockwise(degrees: int = None, **preferences) -> Union['Tello', str]:
+Tello.clockwise(degrees: int = None, **preferences) -> Union[None, 'Tello']:
 ```
 
 Parameters
-- degrees?: Degrees you would like the drone to turn (Defaults to None/default rotation)
+
+-   degrees?: Degrees you would like the drone to turn (Defaults to None/default rotation)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.counter_clockwise
 
 Makes the drone rotate counter-clockwise the provided amount of degrees. If degrees isn't provided, the default amount of rotation set will be used
 
 ```py
-Tello.counter_clockwise(degrees: int = None, **preferences) -> Union['Tello', str]:
+Tello.counter_clockwise(degrees: int = None, **preferences) -> Union[None, 'Tello']:
 ```
 
 Parameters
-- degrees?: Degrees you would like the drone to turn (Defaults to None/default rotation)
+
+-   degrees?: Degrees you would like the drone to turn (Defaults to None/default rotation)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.flip_left
 
 Makes the drone flip towards the left
 
 ```py
-Tello.flip_left(**preferences) -> Union['Tello', str]
+Tello.flip_left(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.flip_right
 
 Makes the drone flip towards the right
 
 ```py
-Tello.flip_left(**preferences) -> Union['Tello', str]
+Tello.flip_left(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.flip_forward
 
 Makes the drone flip forwards
 
 ```py
-Tello.flip_left(**preferences) -> Union['Tello', str]
+Tello.flip_left(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.flip_backward
 
 Makes the drone flip backwards
 
 ```py
-Tello.flip_left(**preferences) -> Union['Tello', str]
+Tello.flip_left(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.go
 
 Makes the drone go to the provided coordinates based of it's current position (0, 0, 0). If speed isn't provided, the default amount of speed set will be used
 
 ```py
-Tello.go(x: int, y: int, z: int, speed: int = None, **preferences) -> Union['Tello', str]
+Tello.go(x: int, y: int, z: int, speed: int = None, **preferences) -> Union[None, 'Tello']
 ```
 
 Parameters:
-- x: The x coordinate you would like the drone to go to (-500 - 500)
-- y: The y coordinate you would like the drone to go to (-500 - 500)
-- z: The z coordinate you would like the drone to go to (-500 - 500)
-- speed?: The speed you would like the drone to fly inbetween 10 - 100cm/s (Defaults to None/default speed)
+
+-   x: The x coordinate you would like the drone to go to (-500 - 500)
+-   y: The y coordinate you would like the drone to go to (-500 - 500)
+-   z: The z coordinate you would like the drone to go to (-500 - 500)
+-   speed?: The speed you would like the drone to fly inbetween 10 - 100cm/s (Defaults to None/default speed)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.curve
 
 Makes the drone fly in a curve according to the two provided coordinates based off it's current position (0, 0, 0). If speed isn't provided, the default amount of speed set will be used
 
 ```py
-Tello.curve(x1: int, y1: int, z1: int, x2: int, y2: int, z2: int, speed: int = None, **preferences) -> Union['Tello', str]
+Tello.curve(x1: int, y1: int, z1: int, x2: int, y2: int, z2: int, speed: int = None, **preferences) -> Union[None, 'Tello']
 ```
 
 Parameters:
-- x1: The x coordinate you would like the drone to curve from (-500 - 500)
-- y1: The y coordinate you would like the drone to curve from (-500 - 500)
-- z1: The z coordinate you would like the drone to curve from (-500 - 500)
-- x2: The x coordinate you would like the drone to curve to (-500 - 500)
-- y2: The y coordinate you would like the drone to curve to (-500 - 500)
-- z2: The z coordinate you would like the drone to curve to (-500 - 500)
-- speed?: The speed you would like the drone to fly inbetween 10 - 60cm/s (Defaults to None/default speed)
+
+-   x1: The x coordinate you would like the drone to curve from (-500 - 500)
+-   y1: The y coordinate you would like the drone to curve from (-500 - 500)
+-   z1: The z coordinate you would like the drone to curve from (-500 - 500)
+-   x2: The x coordinate you would like the drone to curve to (-500 - 500)
+-   y2: The y coordinate you would like the drone to curve to (-500 - 500)
+-   z2: The z coordinate you would like the drone to curve to (-500 - 500)
+-   speed?: The speed you would like the drone to fly inbetween 10 - 60cm/s (Defaults to None/default speed)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.go_mid
 
 Makes the drone go to the provided coordinates based off the provided mission pad. If speed isn't provided, the default amount of speed set will be used
 
 ```py
-Tello.go_mid(x: int, y: int, z: int, mid: str, speed: int = None, **preferences) -> Union['Tello', str]
+Tello.go_mid(x: int, y: int, z: int, mid: str, speed: int = None, **preferences) -> Union[None, 'Tello']
 ```
 
 Parameters:
-- x: The x coordinate you would like the drone to go to (-500 - 500)
-- y: The y coordinate you would like the drone to go to (-500 - 500)
-- z: The z coordinate you would like the drone to go to (-500 - 500)
-- mid: The mission pad ID you would like to base the coordinates off (m1 - m8)
-- speed?: The speed you would like the drone to fly inbetween 10 - 100cm/s (Defaults to None/default speed)
+
+-   x: The x coordinate you would like the drone to go to (-500 - 500)
+-   y: The y coordinate you would like the drone to go to (-500 - 500)
+-   z: The z coordinate you would like the drone to go to (-500 - 500)
+-   mid: The mission pad ID you would like to base the coordinates off (m1 - m8)
+-   speed?: The speed you would like the drone to fly inbetween 10 - 100cm/s (Defaults to None/default speed)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.curve_mid
 
 Makes the drone fly in a curve according to the two provided coordinates based off the provided mission pad. If speed isn't provided, the default amount of speed set will be used
 
 ```py
-Tello.curve_mid(x1: int, y1: int, z1: int, x2: int, y2: int, z2: int, mid: str, speed: int = None, **preferences) -> Union['Tello', str]
+Tello.curve_mid(x1: int, y1: int, z1: int, x2: int, y2: int, z2: int, mid: str, speed: int = None, **preferences) -> Union[None, 'Tello']
 ```
 
 Parameters:
-- x1: The x coordinate you would like the drone to curve from (-500 - 500)
-- y1: The y coordinate you would like the drone to curve from (-500 - 500)
-- z1: The z coordinate you would like the drone to curve from (-500 - 500)
-- x2: The x coordinate you would like the drone to curve to (-500 - 500)
-- y2: The y coordinate you would like the drone to curve to (-500 - 500)
-- z2: The z coordinate you would like the drone to curve to (-500 - 500)
-- mid: The mission pad ID you would like to base the coordinates off (m1 - m8)
-- speed?: The speed you would like the drone to fly inbetween 10 - 60cm/s (Defaults to None/default speed)
+
+-   x1: The x coordinate you would like the drone to curve from (-500 - 500)
+-   y1: The y coordinate you would like the drone to curve from (-500 - 500)
+-   z1: The z coordinate you would like the drone to curve from (-500 - 500)
+-   x2: The x coordinate you would like the drone to curve to (-500 - 500)
+-   y2: The y coordinate you would like the drone to curve to (-500 - 500)
+-   z2: The z coordinate you would like the drone to curve to (-500 - 500)
+-   mid: The mission pad ID you would like to base the coordinates off (m1 - m8)
+-   speed?: The speed you would like the drone to fly inbetween 10 - 60cm/s (Defaults to None/default speed)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.jump
 
 Makes the drone go to the provided coordinates based off the first provided mission pad then rotate to the yaw value based off the z coordinate of the second mission pad. If speed isn't provided, the default amount of speed set will be used
 
 ```py
-Tello.jump(x: int, y: int, z: int, mid1: str, mid2: str, yaw: int, speed: int = None, **preferences) -> Union['Tello', str]
+Tello.jump(x: int, y: int, z: int, mid1: str, mid2: str, yaw: int, speed: int = None, **preferences) -> Union[None, 'Tello']
 ```
 
 Parameters:
-- x: The x coordinate you would like the drone to go to (-500 - 500)
-- y: The y coordinate you would like the drone to go to (-500 - 500)
-- z: The z coordinate you would like the drone to go to (-500 - 500)
-- mid1: The mission pad ID you would like to base the coordinates off (m1 - m8)
-- mid2: The mission pad ID you would like the drone to base the z coordinate off (m1 - m8)
-- yaw: The yaw you would like the drone to rotate to (1 - 360deg)
-- speed?: The speed you would like the drone to fly inbetween 10 - 100cm/s (Defaults to None/default speed)
+
+-   x: The x coordinate you would like the drone to go to (-500 - 500)
+-   y: The y coordinate you would like the drone to go to (-500 - 500)
+-   z: The z coordinate you would like the drone to go to (-500 - 500)
+-   mid1: The mission pad ID you would like to base the coordinates off (m1 - m8)
+-   mid2: The mission pad ID you would like the drone to base the z coordinate off (m1 - m8)
+-   yaw: The yaw you would like the drone to rotate to (1 - 360deg)
+-   speed?: The speed you would like the drone to fly inbetween 10 - 100cm/s (Defaults to None/default speed)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.remote_controller
 
 Moves the drone based off of simulating a remote controller. Each value provided is how far it will move from it's current position in that direction
 
 ```py
-Tello.remote_controller(lr: int, fb: int, ud: int, y: int, **preferences) -> Union['Tello', str]
+Tello.remote_controller(lr: int, fb: int, ud: int, y: int, **preferences) -> Union[None, 'Tello']
 ```
 
 Parameters:
-- lr: The left/right position (in cm)
-- fb: the forward/backward position (in cm)
-- ud: The up/down position (in cm)
-- y: The yaw (in deg)
+
+-   lr: The left/right position (in cm)
+-   fb: the forward/backward position (in cm)
+-   ud: The up/down position (in cm)
+-   y: The yaw (in deg)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.set_wifi
 
 Sets the drones wifi SSID and password. Has a basic security check requiring 2 lowercase and 2 uppercase letters with 1 number. If no values are provided a terminal prompt will be used to collect them instead
 
 ```py
-Tello.set_wifi(ssid: str = None, pwd: str = None, **preferences) -> Union['Tello', str]
+Tello.set_wifi(ssid: str = None, pwd: str = None, **preferences) -> Union[None, 'Tello']
 ```
 
 Parameters:
-- ssid?: The WiFi SSID you would like the drone to broadcast
-- pwd?: The password you would like the drone WiFi to be secure with
+
+-   ssid?: The WiFi SSID you would like the drone to broadcast
+-   pwd?: The password you would like the drone WiFi to be secure with
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.mission_pad_direction
 
 Sets the drones mission pad detection. Requires mission pad detection to be enabled
 
 ```py
-Tello.mission_pad_direction(dir: int, **preferences) -> Union['Tello', str]
+Tello.mission_pad_direction(dir: int, **preferences) -> Union[None, 'Tello']
 ```
 
 Parameters:
-- dir: The direction(s) you would like the drone to detect a mission pad with (0 = Downward only, 1 = Forward only, 2 = Downward and Forward)
+
+-   dir: The direction(s) you would like the drone to detect a mission pad with (0 = Downward only, 1 = Forward only, 2 = Downward and Forward)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.connect_wifi
 
 Turns the drone into station mode and connects to a new access point with the provided SSID and password. If no values are provided a terminal prompt will be used to collect them instead
 
 ```py
-Tello.connect_wifi(ssid: str = None, pwd: str = None, **preferences) -> Union['Tello', str]
+Tello.connect_wifi(ssid: str = None, pwd: str = None, **preferences) -> Union[None, 'Tello']
 ```
 
 Parameters:
-- ssid?: The access point SSID you would like the drone to connect to
-- pwd?: The password for the access point you would like the drone to connect to
+
+-   ssid?: The access point SSID you would like the drone to connect to
+-   pwd?: The password for the access point you would like the drone to connect to
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.get_speed
 
 Returns the current speed of the drone (in cm/s)
 
 ```py
-Tello.get_speed(**preferences) -> Union['Tello', str]
+Tello.get_speed(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.get_battery
 
 Returns the current battery percentage of the drone
 
 ```py
-Tello.get_speed(**preferences) -> Union['Tello', str]
+Tello.get_speed(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.get_time
 
 Returns the current flight time of the drone
 
 ```py
-Tello.get_time(**preferences) -> Union['Tello', str]
+Tello.get_time(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.get_signal_noise
 
 Returns the drones current WiFi SNR (signal:noise ratio)
 
 ```py
-Tello.get_signal_noise(**preferences) -> Union['Tello', str]
+Tello.get_signal_noise(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.get_sdk
 
 Returns the current Tello SDK version of the drone
 
 ```py
-Tello.get_sdk(**preferences) -> Union['Tello', str]
+Tello.get_sdk(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.get_serial
 
 Returns the serial number of the drone
 
 ```py
-Tello.get_serial(**preferences) -> Union['Tello', str]
+Tello.get_serial(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 ### Tello.stream
 
 Enables/Disables the drones video stream
 
 ```py
-Tello.get_serial(**preferences) -> Union['Tello', str]
+Tello.get_serial(**preferences) -> Union[None, 'Tello']
 ```
 
 Parameters
-- on?: The state to set the video stream to (Defaults to true/enabled)
+
+-   on?: The state to set the video stream to (Defaults to true/enabled)
 
 Preferences
-- callback?: [Read the context for this section](#context-1)
+
+-   callback?: [Read the context for this section](#context-1)
 
 # State methods
 
@@ -811,7 +876,7 @@ Even though some values could possibly be parsed into an integer, some come with
 Returns the current mission pad ID of the one detected or None if not detected
 
 ```py
-Tello.get_mission_pad() -> str | None
+Tello.get_mission_pad() -> Union[str, None]
 ```
 
 ### Tello.get_mpxyz
@@ -819,7 +884,7 @@ Tello.get_mission_pad() -> str | None
 Returns the current x, y, and z coordinates of the current detected mission pad or None if not detected
 
 ```py
-Tello.get_mpxyz() -> tuple[str] | None
+Tello.get_mpxyz() -> Union[tuple[str], None]
 ```
 
 ### Tello.get_mpx
@@ -827,7 +892,7 @@ Tello.get_mpxyz() -> tuple[str] | None
 Returns the current x coordinate of the current detected mission pad or None if not detected
 
 ```py
-Tello.get_mpx() -> str | None
+Tello.get_mpx() -> Union[str, None]
 ```
 
 ### Tello.get_mpy
@@ -835,7 +900,7 @@ Tello.get_mpx() -> str | None
 Returns the current y coordinate of the current detected mission pad or None if not detected
 
 ```py
-Tello.get_mpy() -> str | None
+Tello.get_mpy() -> Union[str, None]
 ```
 
 ### Tello.get_mpz
@@ -843,7 +908,7 @@ Tello.get_mpy() -> str | None
 Returns the current z coordinate of the current detected mission pad or None if not detected
 
 ```py
-Tello.get_mpz() -> str | None
+Tello.get_mpz() -> Union[str, None]
 ```
 
 ### Tello.get_pry
@@ -1008,20 +1073,20 @@ All these methods have varying callback functionality generally following the sa
 
 Methods that accept a resolution can be used with the class constants:
 
-- Tello.HD
-- Tello.SD
+-   Tello.HD
+-   Tello.SD
 
 For easy semantic access to qualities. Tello drones record video in the 3:4 aspect ratio.
 
 All methods that accept a path can be used to define the file as well. But if you are just specifying a path with no specific filename, it must have a terminating slash:
 
-- /path/to/dir/ ✅
-- /path/to/dir ❌
+-   /path/to/dir/ ✅
+-   /path/to/dir ❌
 
 Otherwise, you can also specify a filename and format if you wish. These must be together otherwise it will assume you provided a directory without a terminating slash:
 
-- /path/to/dir/file.extension ✅
-- /path/to/dir/file ❌
+-   /path/to/dir/file.extension ✅
+-   /path/to/dir/file ❌
 
 ## Methods
 
@@ -1030,26 +1095,28 @@ Otherwise, you can also specify a filename and format if you wish. These must be
 Takes a photo using the provided/default preferences. If no path is provided, it automatically creates a photos folder in the current directory with the photo having the current timestamp as the name and in png format @ 1280 x 720 (720p) resolution
 
 ```py
-Tello.photo(**preferences) -> Union['Tello', str]
+Tello.photo(**preferences) -> Union[None, 'Tello']
 ```
 
 Preferences
-- path?: A string path that can also include provided file name and format. For pure directories, it must have a trailing forward slash (Defaults to ./photos/TIMESTAMP.png)
-- resolution?: A tuple of the resolution you would like the photo to be in. Goes up to 960 x 720 (Defaults to HD/720p)
-- window?: Enable/Disable a preview window after the photo is taken (Defaults to False/disabled)
-- callback?: A function to be called once the image proccesing for the photo is complete with the absolute path of said photo as the first argument. If a None Value is provided, this method will be non-blocking but will have no callback. If False is provided, this method will be blocking and return the response (Defaults to False/blocking)
+
+-   path?: A string path that can also include provided file name and format. For pure directories, it must have a trailing forward slash (Defaults to ./photos/TIMESTAMP.png)
+-   resolution?: A tuple of the resolution you would like the photo to be in. Goes up to 960 x 720 (Defaults to HD/720p)
+-   window?: Enable/Disable a preview window after the photo is taken (Defaults to False/disabled)
+-   callback?: A function to be called once the image proccesing for the photo is complete with the absolute path of said photo as the first argument. If a None Value is provided, this method will be non-blocking but will have no callback. If False is provided, this method will be blocking and return the response (Defaults to False/blocking)
 
 ### Tello.photo_bytes
 
 Returns the bytes of the photo taken in the provided/default resolution
 
 ```py
-Tello.photo_bytes(**preferences) -> Union['Tello', bytes]
+Tello.photo_bytes(**preferences) -> Union[bytes, 'Tello']
 ```
 
 Preferences
-- resolution?: A tuple of the resolution you would like the photo to be in. Goes up to 1280 x 720 (Defaults to HD/720p)
-- callback?: A function to be called once the image proccesing for the photo is complete with the bytes of said photo as the first argument. If False is provided, this method will be blocking and return the response. Does not accept None since the return value of this function is needed (Defaults to False/blocking)
+
+-   resolution?: A tuple of the resolution you would like the photo to be in. Goes up to 1280 x 720 (Defaults to HD/720p)
+-   callback?: A function to be called once the image proccesing for the photo is complete with the bytes of said photo as the first argument. If False is provided, this method will be blocking and return the response. Does not accept None since the return value of this function is needed (Defaults to False/blocking)
 
 ### Tello.start_video
 
@@ -1060,24 +1127,26 @@ Tello.start_video(**preferences) -> None
 ```
 
 Preferences
-- path?: A string path that can also include provided file name and format. For pure directories, it must have a trailing forward slash (Defaults to ./videos/TIMESTAMP.mp4)
-- resolution?: A tuple of the resolution you would like the video to be in. Goes up to 1280 x 720 (Defaults to HD/720p)
-- framerate?: An integer of the framerate you would like the video to be in. Goes up to 60fps (Defaults to 60fps)
-- window?: Enable/Disable a live preview window while the video is being taken. If enabled a web folder will be created for the livestream and will be deleted at the end (Defaults to false/disabled)
-- callback?: A function to be called once the [Tello.stop_video()](#tellostop_video) method is called with the absolute path to said video as the first argument. Does not accept False since the video recorder always runs in a seperate thread (Defaults to None)
+
+-   path?: A string path that can also include provided file name and format. For pure directories, it must have a trailing forward slash (Defaults to ./videos/TIMESTAMP.mp4)
+-   resolution?: A tuple of the resolution you would like the video to be in. Goes up to 1280 x 720 (Defaults to HD/720p)
+-   framerate?: An integer of the framerate you would like the video to be in. Goes up to 60fps (Defaults to 60fps)
+-   window?: Enable/Disable a live preview window while the video is being taken. If enabled a web folder will be created for the livestream and will be deleted at the end (Defaults to false/disabled)
+-   callback?: A function to be called once the [Tello.stop_video()](#tellostop_video) method is called with the absolute path to said video as the first argument. Does not accept False since the video recorder always runs in a seperate thread (Defaults to None)
 
 ### Tello.video_bytes
 
 Returns a list of each video frame with the bytes of said frame being taken in the provided/default resolution. Will not stop appending frames until the provided max frames is met or the [Tello.stop_frames()](#tellostop_frames) method is run
 
 ```py
-Tello.video_bytes(**preferences) -> Union['Tello', list[bytes]]
+Tello.video_bytes(**preferences) -> Union[list[bytes], 'Tello']
 ```
 
 Preferences
-- resolution?: A tuple of the resolution you would like the video to be in. Goes up to 1280 x 720 (Defaults to HD/720p)
-- frames?: The max amount of frames you would like to be generated (Defaults to 0/unlimited)
-- callback?: A function to be called once the max amount of frames is reached or the [Tello.stop_frames()](#tellostop_frames) method is run with the bytes of said video frames as the first argument. If False is provided, this method will be blocking and return the response. Does not accept None since the return value of this function is needed (Defaults to False/blocking)
+
+-   resolution?: A tuple of the resolution you would like the video to be in. Goes up to 1280 x 720 (Defaults to HD/720p)
+-   frames?: The max amount of frames you would like to be generated (Defaults to 0/unlimited)
+-   callback?: A function to be called once the max amount of frames is reached or the [Tello.stop_frames()](#tellostop_frames) method is run with the bytes of said video frames as the first argument. If False is provided, this method will be blocking and return the response. Does not accept None since the return value of this function is needed (Defaults to False/blocking)
 
 ### Tello.live
 
@@ -1088,8 +1157,9 @@ Tello.live(**preferences) -> None
 ```
 
 Preferences
-- resolution?: A tuple of the resolution you would like the video to be in. Goes up to 1280 x 720 (Defaults to HD/720p)
-- framerate?: An integer of the framerate you would like the video to be in. Goes up to 60fps (Defaults to 60fps)
+
+-   resolution?: A tuple of the resolution you would like the video to be in. Goes up to 1280 x 720 (Defaults to HD/720p)
+-   framerate?: An integer of the framerate you would like the video to be in. Goes up to 60fps (Defaults to 60fps)
 
 ### Tello.stop_video
 
@@ -1126,7 +1196,7 @@ exit(wait: bool = True) -> None
 ```
 
 Parameters
-- wait?: Enable/Disable waiting for the asynchronous queue to finish (Defaults to True/Enabled)
 
+-   wait?: Enable/Disable waiting for the asynchronous queue to finish (Defaults to True/Enabled)
 
 Congrats, you've reached the end of the document!
